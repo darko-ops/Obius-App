@@ -105,6 +105,11 @@
 		B8A1D0020000000000000003 /* ShareLinkRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8A1F0020000000000000003 /* ShareLinkRepository.swift */; };
 		B8A1D0020000000000000004 /* CommentRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8A1F0020000000000000004 /* CommentRepository.swift */; };
 		B8A1D0020000000000000005 /* ShareManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8A1F0020000000000000005 /* ShareManager.swift */; };
+		B8A1D0C00000000000000001 /* Comms.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8A1F0C00000000000000001 /* Comms.swift */; };
+		B8A1D0C00000000000000002 /* CommsRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8A1F0C00000000000000002 /* CommsRepository.swift */; };
+		B8A1D0C00000000000000003 /* CommsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8A1F0C00000000000000003 /* CommsManager.swift */; };
+		B8A1D0C00000000000000004 /* CommsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8A1F0C00000000000000004 /* CommsView.swift */; };
+		B8A1D0C00000000000000005 /* CommsConversationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8A1F0C00000000000000005 /* CommsConversationView.swift */; };
 		B8A1D0020000000000000006 /* DeepLinkRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8A1F0020000000000000006 /* DeepLinkRouter.swift */; };
 		B8A1D0020000000000000007 /* RealtimeShareSubscriber.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8A1F0020000000000000007 /* RealtimeShareSubscriber.swift */; };
 		B8A1D0020000000000000008 /* SharedContentViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8A1F0020000000000000008 /* SharedContentViewModel.swift */; };
@@ -256,6 +261,11 @@
 		B8A1F0020000000000000003 /* ShareLinkRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareLinkRepository.swift; sourceTree = "<group>"; };
 		B8A1F0020000000000000004 /* CommentRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommentRepository.swift; sourceTree = "<group>"; };
 		B8A1F0020000000000000005 /* ShareManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareManager.swift; sourceTree = "<group>"; };
+		B8A1F0C00000000000000001 /* Comms.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Comms.swift; sourceTree = "<group>"; };
+		B8A1F0C00000000000000002 /* CommsRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommsRepository.swift; sourceTree = "<group>"; };
+		B8A1F0C00000000000000003 /* CommsManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommsManager.swift; sourceTree = "<group>"; };
+		B8A1F0C00000000000000004 /* CommsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommsView.swift; sourceTree = "<group>"; };
+		B8A1F0C00000000000000005 /* CommsConversationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommsConversationView.swift; sourceTree = "<group>"; };
 		B8A1F0020000000000000006 /* DeepLinkRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeepLinkRouter.swift; sourceTree = "<group>"; };
 		B8A1F0020000000000000007 /* RealtimeShareSubscriber.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RealtimeShareSubscriber.swift; sourceTree = "<group>"; };
 		B8A1F0020000000000000008 /* SharedContentViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedContentViewModel.swift; sourceTree = "<group>"; };
@@ -357,6 +367,7 @@
 				B8A1F0010000000000000095 /* AutoCommitManager.swift */,
 				B8A1G0010000000000000005 /* Auth */,
 				B8A1G0010000000000000006 /* Database */,
+				B8A1F0C00000000000000003 /* CommsManager.swift */,
 				B8A1F0010000000000000058 /* EchoManager.swift */,
 				B8A1F0010000000000000008 /* HandleManager.swift */,
 				B8A1F0200000000000000099 /* OnboardingSeeder.swift */,
@@ -458,6 +469,7 @@
 				B8A1F0070000000000000001 /* OBXManifest.swift */,
 				B8A1F0010000000000000025 /* Section.swift */,
 				B8A1F0020000000000000002 /* Comment.swift */,
+				B8A1F0C00000000000000001 /* Comms.swift */,
 				B8A1F0020000000000000001 /* ShareLink.swift */,
 				B8A1F0090000000000000001 /* Insight.swift */,
 				B8A1F0090000000000000030 /* SuggestedAction.swift */,
@@ -478,6 +490,7 @@
 				B8A1F0080000000000000002 /* ModuleRepository.swift */,
 				B8A1F0010000000000000030 /* NoteRepository.swift */,
 				B8A1F0010000000000000031 /* SectionRepository.swift */,
+				B8A1F0C00000000000000002 /* CommsRepository.swift */,
 				B8A1F0020000000000000004 /* CommentRepository.swift */,
 				B8A1F0020000000000000003 /* ShareLinkRepository.swift */,
 				B8A1F0090000000000000002 /* InsightRepository.swift */,
@@ -500,6 +513,7 @@
 			isa = PBXGroup;
 			children = (
 				B8A1G0010000000000000015 /* Auth */,
+				B8A1G0C00000000000000001 /* Comms */,
 				B8A1G0010000000000000016 /* Components */,
 				B8A1G0010000000000000017 /* Editor */,
 				B8A1G0010000000000000018 /* Intelligence */,
@@ -638,6 +652,15 @@
 				B8A1A0010000000000000000 /* Obius.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		B8A1G0C00000000000000001 /* Comms */ = {
+			isa = PBXGroup;
+			children = (
+				B8A1F0C00000000000000005 /* CommsConversationView.swift */,
+				B8A1F0C00000000000000004 /* CommsView.swift */,
+			);
+			path = Comms;
 			sourceTree = "<group>";
 		};
 		B8A1G0020000000000000001 /* Share */ = {
@@ -844,6 +867,11 @@
 				B8A1D0020000000000000003 /* ShareLinkRepository.swift in Sources */,
 				B8A1D0020000000000000004 /* CommentRepository.swift in Sources */,
 				B8A1D0020000000000000005 /* ShareManager.swift in Sources */,
+				B8A1D0C00000000000000001 /* Comms.swift in Sources */,
+				B8A1D0C00000000000000002 /* CommsRepository.swift in Sources */,
+				B8A1D0C00000000000000003 /* CommsManager.swift in Sources */,
+				B8A1D0C00000000000000004 /* CommsView.swift in Sources */,
+				B8A1D0C00000000000000005 /* CommsConversationView.swift in Sources */,
 				B8A1D0020000000000000006 /* DeepLinkRouter.swift in Sources */,
 				B8A1D0020000000000000007 /* RealtimeShareSubscriber.swift in Sources */,
 				B8A1D0020000000000000008 /* SharedContentViewModel.swift in Sources */,

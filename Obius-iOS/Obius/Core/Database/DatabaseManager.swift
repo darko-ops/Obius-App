@@ -1110,6 +1110,53 @@ final class DatabaseManager {
             try db.execute(sql: "UPDATE syncMetadata SET schemaVersion = 42")
         }
 
+        // v43: Comms — conversations, participants and messages.
+        // Server-authoritative and append-only, so these tables carry no
+        // localVersion/serverVersion/syncStatus and are never queued in
+        // syncOperations. `sendStatus` on a message is its outbox state.
+        migrator.registerMigration("v43_comms") { db in
+            try db.create(table: "commsConversations") { t in
+                t.column("id", .text).primaryKey()
+                t.column("title", .text)
+                t.column("createdAt", .integer).notNull()
+                t.column("updatedAt", .integer).notNull()
+            }
+
+            try db.create(table: "commsParticipants") { t in
+                t.column("id", .text).primaryKey()
+                t.column("conversationId", .text).notNull()
+                    .references("commsConversations", onDelete: .cascade)
+                t.column("userId", .text)
+                t.column("email", .text).notNull()
+                t.column("displayName", .text)
+                t.column("lastReadAt", .integer).notNull().defaults(to: 0)
+                t.column("resolvedAt", .integer).notNull().defaults(to: 0)
+            }
+
+            try db.create(table: "commsMessages") { t in
+                t.column("id", .text).primaryKey()
+                t.column("conversationId", .text).notNull()
+                    .references("commsConversations", onDelete: .cascade)
+                t.column("senderUserId", .text)
+                t.column("senderEmail", .text).notNull()
+                t.column("senderName", .text)
+                t.column("kind", .text).notNull().defaults(to: "message")
+                t.column("body", .text).notNull().defaults(to: "")
+                t.column("shareSlug", .text)
+                t.column("shareTitle", .text)
+                t.column("createdAt", .integer).notNull()
+                t.column("sendStatus", .text).notNull().defaults(to: "sent")
+                t.column("sendError", .text)
+            }
+
+            try db.create(index: "idx_commsParticipants_conversation", on: "commsParticipants", columns: ["conversationId"])
+            try db.create(index: "idx_commsParticipants_email", on: "commsParticipants", columns: ["email"])
+            try db.create(index: "idx_commsMessages_conversation", on: "commsMessages", columns: ["conversationId", "createdAt"])
+            try db.create(index: "idx_commsMessages_sendStatus", on: "commsMessages", columns: ["sendStatus"])
+
+            try db.execute(sql: "UPDATE syncMetadata SET schemaVersion = 43")
+        }
+
         self.migrator = migrator
 
         // Extensions open read-only and must not run migrations

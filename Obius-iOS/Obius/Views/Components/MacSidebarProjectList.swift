@@ -139,6 +139,7 @@ struct MacSidebarProjectList: View {
 
                 navButton("Notes", icon: "note.text", tag: 0)
                 navButtonCustomIcon("Insights", imageName: "ObiusLogo", tag: 1)
+                navButton("Comms", icon: "bubble.left", tag: 3)
                 navButton("More", icon: "person.crop.circle", tag: 2)
 
                 Button {

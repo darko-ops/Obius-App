@@ -59,11 +59,16 @@ struct ObiusApp: App {
                                 await appState.triggerSync()
                                 await appState.syncEngine.subscribeRealtime()
                             }
+                            if appState.isInitialized && AuthManager.shared.isAuthenticated {
+                                await CommsManager.shared.refresh()
+                                await CommsManager.shared.subscribeRealtime()
+                            }
                         }
                         EchoManager.shared.scheduleNextCheck()
                     } else if phase == .background {
                         EchoManager.shared.stopPeriodicCheck()
                         Task { await appState.syncEngine.unsubscribeRealtime() }
+                        Task { await CommsManager.shared.unsubscribeRealtime() }
                     }
                 }
                 .onOpenURL { url in
@@ -139,6 +144,7 @@ class AppState: ObservableObject {
     @Published private(set) var echoRepository: EchoRepository      // Echo alert/reminder support
     @Published private(set) var shareLinkRepository: ShareLinkRepository  // Share link support
     @Published private(set) var commentRepository: CommentRepository      // Share comments support
+    @Published private(set) var commsRepository: CommsRepository          // Comms conversations
     @Published private(set) var moduleRepository: ModuleRepository        // Module (folder) support
     @Published private(set) var syncEngine: SyncEngine
     @Published private(set) var syncLogger: SyncOperationLogger
@@ -196,6 +202,7 @@ class AppState: ObservableObject {
             self.echoRepository = bundle.echoRepository
             self.shareLinkRepository = bundle.shareLinkRepository
             self.commentRepository = bundle.commentRepository
+            self.commsRepository = bundle.commsRepository
             self.moduleRepository = bundle.moduleRepository
             self.syncEngine = bundle.syncEngine
             self.syncLogger = bundle.syncLogger
@@ -228,6 +235,7 @@ class AppState: ObservableObject {
         let echoRepository: EchoRepository
         let shareLinkRepository: ShareLinkRepository
         let commentRepository: CommentRepository
+        let commsRepository: CommsRepository
         let moduleRepository: ModuleRepository
         let syncEngine: SyncEngine
         let syncLogger: SyncOperationLogger
@@ -248,6 +256,7 @@ class AppState: ObservableObject {
         let echoRepository = EchoRepository(database: database)
         let shareLinkRepository = ShareLinkRepository(database: database)
         let commentRepository = CommentRepository(database: database)
+        let commsRepository = CommsRepository(database: database)
         let moduleRepository = ModuleRepository(database: database)
         let syncEngine = SyncEngine(database: database)
         let syncLogger = SyncOperationLogger(database: database)
@@ -293,6 +302,7 @@ class AppState: ObservableObject {
             echoRepository: echoRepository,
             shareLinkRepository: shareLinkRepository,
             commentRepository: commentRepository,
+            commsRepository: commsRepository,
             moduleRepository: moduleRepository,
             syncEngine: syncEngine,
             syncLogger: syncLogger,
@@ -314,6 +324,7 @@ class AppState: ObservableObject {
             shareLinkRepository: bundle.shareLinkRepository,
             commentRepository: bundle.commentRepository
         )
+        CommsManager.shared.initialize(repository: bundle.commsRepository)
     }
 
     /// Try to open the database. If it fails (corruption, migration error, etc.),
@@ -414,6 +425,7 @@ class AppState: ObservableObject {
             HandleManager.shared.reset()
             EchoManager.shared.reset()
             ShareManager.shared.reset()
+            CommsManager.shared.reset()
             // Tier state is per-user; clear before initialize() re-fetches from server.
             // Otherwise the new user inherits the previous user's tier, and a Free
             // account stays "Pro" because the no-entitlement downgrade is gated on
@@ -443,6 +455,7 @@ class AppState: ObservableObject {
             self.echoRepository = bundle.echoRepository
             self.shareLinkRepository = bundle.shareLinkRepository
             self.commentRepository = bundle.commentRepository
+            self.commsRepository = bundle.commsRepository
             self.moduleRepository = bundle.moduleRepository
             self.syncEngine = bundle.syncEngine
             self.syncLogger = bundle.syncLogger
@@ -481,6 +494,9 @@ class AppState: ObservableObject {
             try db.execute(sql: "DELETE FROM insights")
             try db.execute(sql: "DELETE FROM modules")
             try db.execute(sql: "DELETE FROM syncOperations")
+            try db.execute(sql: "DELETE FROM commsMessages")
+            try db.execute(sql: "DELETE FROM commsParticipants")
+            try db.execute(sql: "DELETE FROM commsConversations")
         }
         // Clear cold store (commit .obx files)
         try? coldStore.clearAll()
@@ -523,6 +539,15 @@ class AppState: ObservableObject {
         if isAuthed && canSync {
             await syncEngine.sync()
             await syncEngine.subscribeRealtime()
+        }
+
+        // Comms is available to every signed-in account, independent of the
+        // cloud-sync tier gate above: it is shared data, not a backup of notes.
+        if isAuthed {
+            Task {
+                await CommsManager.shared.refresh()
+                await CommsManager.shared.subscribeRealtime()
+            }
         }
 
         // Sync profile images from cloud (downloads if they exist remotely but not locally)

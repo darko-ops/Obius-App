@@ -48,6 +48,7 @@ supabase functions deploy sync-push
 supabase functions deploy generate-embedding
 supabase functions deploy generate-summary
 supabase functions deploy semantic-search
+supabase functions deploy comms-send
 ```
 
 ### 6. Set environment variables

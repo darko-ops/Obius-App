@@ -111,6 +111,7 @@ struct LocalOrAuthView: View {
 struct MainTabView: View {
     @EnvironmentObject var appState: AppState
     @StateObject private var echoManager = EchoManager.shared
+    @ObservedObject private var comms = CommsManager.shared
     #if os(macOS)
     @State private var selectedTab = -1  // -1 = welcome screen
     @State private var columnVisibility: NavigationSplitViewVisibility = .all
@@ -278,6 +279,17 @@ struct MainTabView: View {
             }
             .tag(1)
 
+            // Tag 3, shown third. Library keeps tag 2 so existing tab
+            // selections by number keep meaning what they did.
+            NavigationStack {
+                CommsView()
+            }
+            .tabItem {
+                Image(systemName: "bubble.left")
+            }
+            .badge(comms.unreadCount)
+            .tag(3)
+
             NavigationStack {
                 LibraryView(pendingEchoId: $pendingEchoId)
             }
@@ -328,6 +340,8 @@ struct MainTabView: View {
                             .environmentObject(appState.insightRepository)
                     case 2:
                         LibraryView(pendingEchoId: $pendingEchoId)
+                    case 3:
+                        CommsView()
                     default:
                         NotesListView()
                     }

@@ -39,6 +39,12 @@ subscriptions, so the app is fully usable with no network and reconciles when on
 - Generate public URLs to a live note or a frozen commit snapshot
 - Short, human-readable slugs (e.g., `obius.io/s/AbC1xYzZ`) with view-count tracking
 
+### Comms
+- Persistent conversations with other people, keyed by email address and organized by what they need from you: **Needs reply**, **Waiting**, or done
+- Share a page into a conversation; everything shared collects in the conversation's **Shared** tab
+- Messages typed offline wait in an outbox and send when the network returns
+- Currently Obius-to-Obius; the email bridge for outside addresses is not built yet
+
 ### Intelligence & Workspace
 - AI-powered title generation, semantic search, and entity extraction
 - Insight detection for safety issues (leaked keys/passwords), cleanup suggestions, list detection, and cross-note concept linking
